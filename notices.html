@@ -1,5 +1,25 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>নোটিশ | কচিকাঁচার বর্ণমালা</title><meta name="description" content="নোটিশ: কচিকাঁচার বর্ণমালা অনলাইন বাংলা স্কুল, স্টুটগার্ট"><link rel="canonical" href="https://kochikachar-bornomala.de/notices.html"><meta property="og:title" content="নোটিশ | কচিকাঁচার বর্ণমালা"><meta property="og:description" content="নোটিশ: কচিকাঁচার বর্ণমালা অনলাইন বাংলা স্কুল, স্টুটগার্ট"><meta property="og:url" content="https://kochikachar-bornomala.de/notices.html"><meta property="og:type" content="website"><link rel="stylesheet" href="assets/css/style.css"></head>
 <body><a class="skip" href="#main">মূল অংশে যান</a><header><a class="brand" href="index.html">কচিকাঁচার বর্ণমালা</a><nav aria-label="প্রধান মেনু" lang="bn"><a href="index.html">হোম</a><a href="about.html">আমাদের কথা</a><a href="classes.html">ক্লাস ও ভর্তি</a><a href="notices.html" aria-current=page>নোটিশ</a><a href="parents.html">অভিভাবক</a><a href="contact.html">যোগাযোগ</a></nav></header>
-<main id="main"><h1>নোটিশ</h1><!-- নোটিশ: নতুনটি সবার উপরে কপি করুন --><article class="slot"><h3>[NOTICE_TITLE]</h3><p>[NOTICE_DATE]</p><p>[NOTICE_CONTENT]</p><p>[NOTICE_LINK]</p></article></main>
+<main id="main"><h1>নোটিশ বোর্ড</h1>
+<p>স্কুলের সর্বশেষ বিজ্ঞপ্তি ও খবর।</p>
+<div id="notices"><p>লোড হচ্ছে…</p></div>
+<h2 id="archiveTitle" style="display:none">আগের নোটিশ</h2>
+<div id="archive"></div>
+<script>
+var SHEET_ID="1bMLqDIkBol_KOjP00FBk0ENvSEa1TQ_LngstNvrSFHo";
+function parseCSV(t){var rows=[],row=[],cur="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++;}else q=false;}else cur+=c;}else if(c=='"')q=true;else if(c==','){row.push(cur);cur="";}else if(c=='\n'){row.push(cur);rows.push(row);row=[];cur="";}else if(c!='\r')cur+=c;}if(cur||row.length){row.push(cur);rows.push(row);}return rows;}
+function bnDate(d){if(!d)return"";var p=d.split("-");if(p.length!=3)return d;var m=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];var bn="০১২৩৪৫৬৭৮৯";function n(x){return String(x).replace(/[0-9]/g,function(c){return bn[c];});}return n(parseInt(p[2]))+" "+m[parseInt(p[1])-1]+" "+n(p[0]);}
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function card(r){var h='<article style="border:1px solid #d1d5db;border-radius:14px;padding:18px;margin:14px 0;background:#fff">';if(r[6])h+='<p style="color:#b45309;font-weight:700">⭐ গুরুত্বপূর্ণ</p>';h+='<h3>'+esc(r[1])+'</h3>';var meta=[];if(r[0])meta.push(bnDate(r[0]));if(r[2])meta.push(esc(r[2]));if(meta.length)h+='<p style="color:#6b7280">'+meta.join(" · ")+'</p>';h+='<p>'+esc(r[3])+'</p>';if(r[4])h+='<p><a class="btn" href="'+esc(r[4])+'" target="_blank" rel="noopener">বিস্তারিত / আবেদন করুন</a></p>';return h+'</article>';}
+fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv").then(function(r){return r.text();}).then(function(t){
+ var rows=parseCSV(t).slice(1).filter(function(r){return r[1];});
+ var today=new Date().toISOString().slice(0,10);
+ var cur=rows.filter(function(r){return !r[5]||r[5]>=today;});
+ var old=rows.filter(function(r){return r[5]&&r[5]<today;});
+ cur.sort(function(a,b){return (b[6]?1:0)-(a[6]?1:0)||String(b[0]).localeCompare(String(a[0]));});
+ document.getElementById("notices").innerHTML=cur.length?cur.map(card).join(""):"<p>এই মুহূর্তে নতুন কোনো নোটিশ নেই।</p>";
+ if(old.length){document.getElementById("archiveTitle").style.display="";document.getElementById("archive").innerHTML=old.map(card).join("");}
+}).catch(function(){document.getElementById("notices").innerHTML="<p>নোটিশ লোড করা যায়নি, আবার চেষ্টা করুন।</p>";});
+</script></main>
 <footer><p><strong>কচিকাঁচার বর্ণমালা অনলাইন স্কুল</strong><br>স্টুটগার্ট, জার্মানি<br><a href="mailto:info@kochikachar-bornomala.de">info@kochikachar-bornomala.de</a></p><p><a href="index.html">হোম</a><a href="about.html">আমাদের কথা</a><a href="classes.html">ক্লাস ও ভর্তি</a><a href="notices.html" aria-current=page>নোটিশ</a><a href="parents.html">অভিভাবক</a><a href="contact.html">যোগাযোগ</a> <a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p></footer></body></html>
