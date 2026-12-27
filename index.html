@@ -4,7 +4,20 @@
 <main id="main"><h1>বাংলা শিখি, শিকড়ের সঙ্গে যুক্ত থাকি</h1><p>প্রবাসে বেড়ে ওঠা শিশুদের বাংলা ভাষা, পড়া, লেখা ও বাঙালি সংস্কৃতির সঙ্গে পরিচিত করার একটি আন্তরিক উদ্যোগ।</p><p lang="de">Eine Online-Bengalischschule für Kinder aus bengalischsprachigen Familien in Deutschland und im Ausland.</p><p><a class="btn" href="classes.html">ভর্তি সম্পর্কে জানুন</a> <a class="btn alt" href="about.html">আমাদের সম্পর্কে</a></p><p class="abc" aria-hidden="true">অ আ ই ঈ ক খ গ</p>
 <h2>ক্লাসের সময়</h2><div class="two"><div class="slot"><h3>নিয়মিত ক্লাস</h3><p class="time">রবিবার, সকাল ৯টা–১২টার মধ্যে ১ ঘণ্টা</p><p>জার্মানির স্থানীয় সময়</p></div><div class="slot"><h3>শনিবারের ক্লাস</h3><p class="time">অনুরোধ সাপেক্ষে</p><p>কোনো ব্যাচের অভিভাবকরা চাইলে এবং পর্যাপ্ত ছাত্র-ছাত্রী হলে বিশেষ শনিবারের ক্লাসের ব্যবস্থা করা যায়।</p></div></div><h2>আমাদের উদ্দেশ্য</h2><p>প্রযুক্তির সাহায্যে প্রবাসের ছেলেমেয়েদের বাংলা শেখা ও বাংলায় কথা বলার সুযোগ করে দেওয়া।</p>
 <h2>ভর্তির ধাপ</h2><ol><li>ভর্তি সম্পর্কে জানুন।</li><li>আবেদনপত্র পূরণ করুন বা স্কুলে যোগাযোগ করুন।</li><li>ভর্তি সংক্রান্ত নির্দেশনা গ্রহণ করুন।</li><li>ভর্তি নিশ্চিত হলে ক্লাসের তথ্য ব্যক্তিগতভাবে পান।</li></ol><p><a href="classes.html">ভর্তির বিস্তারিত দেখুন</a></p>
-<h2>নোটিশ</h2><!-- নোটিশ: নতুনটি সবার উপরে কপি করুন --><article class="slot"><h3>[NOTICE_TITLE]</h3><p>[NOTICE_DATE]</p><p>[NOTICE_CONTENT]</p><p>[NOTICE_LINK]</p></article><h2>বাড়ির কাজ</h2><a class="btn big" href="https://inazir.github.io/hw-homework-form/" target="_blank" rel="noopener noreferrer">বাড়ির কাজ জমা দিন</a><p class="note">সব ব্যাচের জন্য একটিই লিংক। Google দিয়ে sign in করলেই নিজের সন্তানের নাম আসবে।</p><h2>কেন আমাদের স্কুল?</h2><ul>
+<h2>সর্বশেষ নোটিশ</h2><div id="homeNotices"><p>লোড হচ্ছে…</p></div><p><a href="notices.html">সব নোটিশ দেখুন</a></p>
+<script>
+function parseCSV(t){var rows=[],row=[],cur="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++;}else q=false;}else cur+=c;}else if(c=='"')q=true;else if(c==','){row.push(cur);cur="";}else if(c=='\n'){row.push(cur);rows.push(row);row=[];cur="";}else if(c!='\r')cur+=c;}if(cur||row.length){row.push(cur);rows.push(row);}return rows;}
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+fetch("https://docs.google.com/spreadsheets/d/1bMLqDIkBol_KOjP00FBk0ENvSEa1TQ_LngstNvrSFHo/gviz/tq?tqx=out:csv").then(function(r){return r.text();}).then(function(t){
+ var rows=parseCSV(t).slice(1).filter(function(r){return r[1];});
+ var today=new Date().toISOString().slice(0,10);
+ rows=rows.filter(function(r){return !r[5]||r[5]>=today;});
+ rows.sort(function(a,b){return (b[6]?1:0)-(a[6]?1:0)||String(b[0]).localeCompare(String(a[0]));});
+ document.getElementById("homeNotices").innerHTML=rows.slice(0,3).map(function(r){
+  return '<article style="border:1px solid #d1d5db;border-radius:14px;padding:16px;margin:12px 0;background:#fff"><h3>'+esc(r[1])+'</h3><p>'+esc(r[3].slice(0,180))+(r[3].length>180?"…":"")+'</p>'+(r[4]?'<p><a href="'+esc(r[4])+'" target="_blank" rel="noopener">বিস্তারিত</a></p>':"")+'</article>';
+ }).join("")||"<p>এই মুহূর্তে নতুন কোনো নোটিশ নেই।</p>";
+}).catch(function(){document.getElementById("homeNotices").innerHTML='<p><a href="notices.html">নোটিশ বোর্ড দেখুন</a></p>';});
+</script><h2>বাড়ির কাজ</h2><a class="btn big" href="https://inazir.github.io/hw-homework-form/" target="_blank" rel="noopener noreferrer">বাড়ির কাজ জমা দিন</a><p class="note">সব ব্যাচের জন্য একটিই লিংক। Google দিয়ে sign in করলেই নিজের সন্তানের নাম আসবে।</p><h2>কেন আমাদের স্কুল?</h2><ul>
 <li>প্রি-স্কুল থেকে ক্লাস ৫</li>
 <li>বাংলাদেশের জাতীয় শিক্ষাক্রমের হালনাগাদ বই, বই আনতে সহায়তা</li>
 <li>অভিভাবক ও স্বেচ্ছাসেবী শিক্ষকদের রোস্টারভিত্তিক ক্লাস</li>
