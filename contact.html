@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>যোগাযোগ | কচিকাঁচার বর্ণমালা</title><meta name="description" content="যোগাযোগ: কচিকাঁচার বর্ণমালা অনলাইন বাংলা স্কুল, স্টুটগার্ট"><link rel="canonical" href="https://kochikachar-bornomala.de/contact.html"><meta property="og:title" content="যোগাযোগ | কচিকাঁচার বর্ণমালা"><meta property="og:description" content="যোগাযোগ: কচিকাঁচার বর্ণমালা অনলাইন বাংলা স্কুল, স্টুটগার্ট"><meta property="og:url" content="https://kochikachar-bornomala.de/contact.html"><meta property="og:type" content="website"><link rel="stylesheet" href="assets/css/style.css"></head>
 <body><a class="skip" href="#main">মূল অংশে যান</a><header><a class="brand" href="index.html">কচিকাঁচার বর্ণমালা</a><nav aria-label="প্রধান মেনু" lang="bn"><a href="index.html">হোম</a><a href="about.html">আমাদের কথা</a><a href="classes.html">ক্লাস ও ভর্তি</a><a href="notices.html">নোটিশ</a><a href="parents.html">অভিভাবক</a><a href="contact.html" aria-current=page>যোগাযোগ</a></nav></header>
-<main id="main"><h1>যোগাযোগ</h1><p>ভর্তি বা ক্লাস নিয়ে প্রশ্ন থাকলে আমাদের ইমেইল করুন।</p><p><a class="btn" href="mailto:info@kochikachar-bornomala.de">info@kochikachar-bornomala.de</a></p><p>স্টুটগার্ট, জার্মানি</p><h2>বার্তা পাঠান</h2>
+<main id="main"><h1>যোগাযোগ</h1><p>কোনো প্রশ্ন থাকলে নিচের যোগাযোগ ফর্মটি ব্যবহার করে আমাদের সঙ্গে যোগাযোগ করুন।</p><h2>বার্তা পাঠান</h2>
 <form id="contactForm">
 <p><label>আপনার নাম<br><input name="name" required maxlength="100" style="width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px"></label></p>
 <p><label>আপনার ইমেইল<br><input name="email" type="email" required maxlength="150" style="width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px"></label></p>
@@ -22,8 +22,8 @@ document.getElementById("contactForm").addEventListener("submit", async function
       body: JSON.stringify({name:f.name.value, email:f.email.value, subject:f.subject.value, message:f.message.value, website:f.website.value})});
     var r = await res.json();
     if (r.ok) { msg.textContent = "✅ বার্তা পাঠানো হয়েছে, ধন্যবাদ!"; f.reset(); }
-    else msg.textContent = "দুঃখিত, পাঠানো যায়নি। সরাসরি ইমেইল করুন: info@kochikachar-bornomala.de";
-  } catch(e) { msg.textContent = "দুঃখিত, পাঠানো যায়নি। সরাসরি ইমেইল করুন: info@kochikachar-bornomala.de"; }
+    else msg.textContent = "দুঃখিত, পাঠানো যায়নি। আবার চেষ্টা করুন।";
+  } catch(e) { msg.textContent = "দুঃখিত, পাঠানো যায়নি। আবার চেষ্টা করুন।"; }
   btn.disabled = false;
 });
 </script></main>
